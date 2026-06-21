@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Yaar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn" id="menuToggle" aria-label="Toggle menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span class="brand-name">Focus<strong>Yaar</strong></span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="streak-pill" id="streakPill">
+      <span class="flame">🔥</span>
+      <span id="streakCount">0</span>
+      <span class="streak-label">day streak</span>
+    </div>
+    <div class="points-pill" id="pointsPill">
+      <span class="gem">◆</span>
+      <span id="pointsCount">0</span>
+      <span class="points-label">pts</span>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="app-shell">
+  <!-- ============ SIDEBAR NAV ============ -->
+  <nav class="sidebar" id="sidebar">
+    <button class="nav-item active" data-view="dashboard">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" data-view="tasks">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Tasks</span>
+    </button>
+    <button class="nav-item" data-view="pomodoro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Focus Timer</span>
+    </button>
+    <button class="nav-item" data-view="reminders">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Reminders</span>
+    </button>
+    <button class="nav-item" data-view="analytics">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 16l4-6 3 4 5-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Analytics</span>
+    </button>
+    <button class="nav-item" data-view="calendar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Calendar</span>
+    </button>
+    <button class="nav-item" data-view="achievements">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Achievements</span>
+    </button>
+
+    <div class="sidebar-footer">
+      <div class="level-mini" id="levelMini">
+        <div class="level-mini-top">
+          <span id="levelMiniName">Beginner</span>
+          <span id="levelMiniNum">Goal</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="levelMiniBar"></div></div>
+      </div>
+      <button class="export-btn" id="exportBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Export Report
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+   <video autoplay muted loop playsinline id="bgVideo">
+    <source src="video.mp4" type="video/mp4">
+</video>
+  <main class="content">
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-head">
+        <div>
+          <h1 id="welcomeHeading">Welcome back</h1>
+          <p class="subhead" id="todayQuote">"Small progress is still progress."</p>
+        </div>
+        <button class="primary-btn" id="quickAddBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Quick Add Task
+        </button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card accent-purple">
+          <div class="stat-icon">📋</div>
+          <div class="stat-info"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total Tasks</span></div>
+        </div>
+        <div class="stat-card accent-green">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info"><span class="stat-num" id="statCompleted">0</span><span class="stat-label">Completed</span></div>
+        </div>
+        <div class="stat-card accent-blue">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-info"><span class="stat-num" id="statPending">0</span><span class="stat-label">Pending</span></div>
+        </div>
+        <div class="stat-card accent-red">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-info"><span class="stat-num" id="statOverdue">0</span><span class="stat-label">Overdue</span></div>
+        </div>
+        <div class="stat-card accent-gold">
+          <div class="stat-icon">◆</div>
+          <div class="stat-info"><span class="stat-num" id="statPoints">0</span><span class="stat-label">Reward Points</span></div>
+        </div>
+        <div class="stat-card accent-teal">
+          <div class="stat-icon">📈</div>
+          <div class="stat-info"><span class="stat-num" id="statScore">0%</span><span class="stat-label">Productivity Score</span></div>
+        </div>
+        <div class="stat-card accent-indigo">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info"><span class="stat-num" id="statLevel">1</span><span class="stat-label">Current Level</span></div>
+        </div>
+        <div class="stat-card accent-orange">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info"><span class="stat-num" id="statStreak">0</span><span class="stat-label">Day Streak</span></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Level Progress</h3>
+            <span class="level-name-tag" id="levelTagName">Beginner</span>
+          </div>
+          <div class="level-progress-row">
+            <div class="bar-track lg"><div class="bar-fill" id="levelBarLg"></div></div>
+            <span class="level-progress-text" id="levelProgressText">0 / 100 XP</span>
+          </div>
+          <p class="muted-note" id="levelNextNote">300 points to Productive Learner</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Today's Challenge</h3></div>
+          <div id="challengeBox" class="challenge-box">
+            <div class="challenge-icon">🎯</div>
+            <div class="challenge-body">
+              <p id="challengeText">Complete 3 tasks today</p>
+              <div class="bar-track"><div class="bar-fill" id="challengeBar"></div></div>
+            </div>
+            <span class="challenge-reward" id="challengeReward">+25</span>
+          </div>
+        </div>
+
+        <div class="panel span-2">
+          <div class="panel-head">
+            <h3>Recent Tasks</h3>
+            <button class="text-btn" data-goto="tasks">View all →</button>
+          </div>
+          <div id="recentTasksList" class="task-list compact"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Focus Today</h3></div>
+          <div class="focus-mini">
+            <span class="focus-mini-num" id="focusTodayMin">0</span>
+            <span class="focus-mini-unit">minutes focused</span>
+          </div>
+          <p class="muted-note"><span id="focusTotalHrs">0</span> total focus hours</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TASKS VIEW ===== -->
+    <section class="view" id="view-tasks">
+      <div class="view-head">
+        <div><h1>Tasks</h1><p class="subhead">Manage everything on your plate</p></div>
+        <button class="primary-btn" id="addTaskBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Add Task
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="text" id="taskSearch" placeholder="Search tasks...">
+        </div>
+        <div class="filter-row">
+          <select id="filterStatus" class="select-input">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="overdue">Overdue</option>
+          </select>
+          <select id="filterPriority" class="select-input">
+            <option value="all">All Priority</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabs" id="taskTabs">
+        <button class="tab active" data-tab="pending">Pending <span id="tabCountPending" class="tab-count">0</span></button>
+        <button class="tab" data-tab="completed">Completed <span id="tabCountCompleted" class="tab-count">0</span></button>
+        <button class="tab" data-tab="overdue">Overdue <span id="tabCountOverdue" class="tab-count">0</span></button>
+      </div>
+
+      <div id="taskListFull" class="task-list"></div>
+      <div id="taskEmptyState" class="empty-state" hidden>
+        <div class="empty-icon">🗒️</div>
+        <p>No tasks here yet</p>
+        <span>Add a task to get started</span>
+      </div>
+    </section>
+
+    <!-- ===== POMODORO VIEW ===== -->
+    <section class="view" id="view-pomodoro">
+      <div class="view-head">
+        <div><h1>Focus Timer</h1><p class="subhead">Deep work, one session at a time</p></div>
+      </div>
+
+      <div class="pomodoro-grid">
+        <div class="panel timer-panel">
+          <div class="timer-modes-row">
+            <div class="timer-modes">
+              <button class="mode-btn active" data-mode="focus">Focus</button>
+              <button class="mode-btn" data-mode="short">Short Break</button>
+              <button class="mode-btn" data-mode="long">Long Break</button>
+            </div>
+            <button class="icon-btn" id="editTimerBtn" aria-label="Edit timer durations">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 220 220">
+              <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100"></circle>
+            </svg>
+            <div class="timer-center">
+              <span class="timer-time" id="timerDisplay">25:00</span>
+              <span class="timer-state" id="timerStateLabel">Focus Session</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="timer-btn ghost" id="resetTimerBtn">Reset</button>
+            <button class="timer-btn primary" id="startPauseBtn">Start</button>
+            <button class="timer-btn ghost" id="skipTimerBtn">Skip</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Session Stats</h3></div>
+          <div class="mini-stat-row">
+            <div class="mini-stat"><span class="mini-stat-num" id="sessionCount">0</span><span>Sessions Today</span></div>
+            <div class="mini-stat"><span class="mini-stat-num" id="focusMinutesToday">0</span><span>Minutes Today</span></div>
+            <div class="mini-stat"><span class="mini-stat-num" id="focusHoursTotal">0</span><span>Total Hours</span></div>
+          </div>
+          <div class="panel-head" style="margin-top:24px;"><h3>Up Next</h3></div>
+          <p class="muted-note" id="upNextNote">After this session: Short Break</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REMINDERS VIEW ===== -->
+    <section class="view" id="view-reminders">
+      <div class="view-head">
+        <div><h1>Alarms & Reminders</h1><p class="subhead">Never miss a deadline</p></div>
+        <button class="primary-btn" id="addAlarmBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Set Alarm
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Upcoming Reminders</h3></div>
+        <div id="reminderList" class="reminder-list"></div>
+        <div id="reminderEmptyState" class="empty-state" hidden>
+          <div class="empty-icon">⏰</div>
+          <p>No reminders set</p>
+          <span>Set an alarm or add a due time to a task</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ANALYTICS VIEW ===== -->
+    <section class="view" id="view-analytics">
+      <div class="view-head">
+        <div><h1>Productivity Analytics</h1><p class="subhead">See your patterns over time</p></div>
+      </div>
+
+      <div class="stat-grid four">
+        <div class="stat-card accent-purple"><div class="stat-icon">📊</div><div class="stat-info"><span class="stat-num" id="analyticsCompletionPct">0%</span><span class="stat-label">Completion Rate</span></div></div>
+        <div class="stat-card accent-blue"><div class="stat-icon">🕒</div><div class="stat-info"><span class="stat-num" id="analyticsAvgFocus">0m</span><span class="stat-label">Avg Daily Focus</span></div></div>
+        <div class="stat-card accent-green"><div class="stat-icon">✅</div><div class="stat-info"><span class="stat-num" id="analyticsWeekDone">0</span><span class="stat-label">Done This Week</span></div></div>
+        <div class="stat-card accent-gold"><div class="stat-icon">🔥</div><div class="stat-info"><span class="stat-num" id="analyticsBestStreak">0</span><span class="stat-label">Best Streak</span></div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel span-2">
+          <div class="panel-head"><h3>Daily Task Completion (Last 7 Days)</h3></div>
+          <canvas id="chartDaily" height="220"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Completion Breakdown</h3></div>
+          <canvas id="chartDonut" height="220"></canvas>
+        </div>
+        <div class="panel span-2">
+          <div class="panel-head"><h3>Weekly Productivity Trend</h3></div>
+          <canvas id="chartWeekly" height="200"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Focus Time Analysis</h3></div>
+          <canvas id="chartFocus" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALENDAR VIEW ===== -->
+    <section class="view" id="view-calendar">
+      <div class="view-head">
+        <div><h1>Calendar</h1><p class="subhead">Your tasks, mapped to deadlines</p></div>
+        <div class="cal-nav">
+          <button class="icon-btn" id="calPrev">‹</button>
+          <span id="calMonthLabel" class="cal-month-label">Month Year</span>
+          <button class="icon-btn" id="calNext">›</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="cal-grid" id="calGridHead"></div>
+        <div class="cal-grid" id="calGridBody"></div>
+      </div>
+
+      <div class="panel" id="calSelectedPanel" hidden>
+        <div class="panel-head"><h3 id="calSelectedDateLabel">Selected date</h3></div>
+        <div id="calSelectedTasks" class="task-list compact"></div>
+      </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS VIEW ===== -->
+    <section class="view" id="view-achievements">
+      <div class="view-head">
+        <div><h1>Achievements</h1><p class="subhead">Badges earned through consistency</p></div>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="taskModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="taskModalTitle">Add Task</h3>
+      <button class="icon-btn" id="closeTaskModal">✕</button>
+    </div>
+    <form id="taskForm">
+      <input type="hidden" id="taskId">
+      <label class="field-label">Task Title</label>
+      <input type="text" id="taskTitle" class="text-input" placeholder="e.g. Finish project proposal" required>
+
+      <label class="field-label">Description</label>
+      <textarea id="taskDescription" class="text-input" rows="3" placeholder="Optional details..."></textarea>
+
+      <div class="form-row">
+        <div>
+          <label class="field-label">Priority</label>
+          <select id="taskPriority" class="select-input">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Due Date</label>
+          <input type="date" id="taskDueDate" class="text-input">
+        </div>
+        <div>
+          <label class="field-label">Due Time</label>
+          <input type="time" id="taskDueTime" class="text-input">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox-row">
+          <input type="checkbox" id="taskReminderToggle">
+          <span>Remind me at due time</span>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="cancelTaskBtn">Cancel</button>
+        <button type="submit" class="primary-btn">Save Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="alarmModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Set Alarm</h3>
+      <button class="icon-btn" id="closeAlarmModal">✕</button>
+    </div>
+    <form id="alarmForm">
+      <label class="field-label">Label</label>
+      <input type="text" id="alarmLabel" class="text-input" placeholder="e.g. Stand up & stretch" required>
+      <label class="field-label">Date</label>
+      <input type="date" id="alarmDate" class="text-input" required>
+      <label class="field-label">Time</label>
+      <input type="time" id="alarmTime" class="text-input" required>
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="cancelAlarmBtn">Cancel</button>
+        <button type="submit" class="primary-btn">Save Alarm</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="timerSettingsOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Customize Timer</h3>
+      <button class="icon-btn" id="closeTimerSettings">✕</button>
+    </div>
+    <form id="timerSettingsForm">
+      <label class="field-label">Focus Session (minutes)</label>
+      <input type="number" id="settingFocusMin" class="text-input" min="1" max="180" required>
+
+      <label class="field-label">Short Break (minutes)</label>
+      <input type="number" id="settingShortMin" class="text-input" min="1" max="60" required>
+
+      <label class="field-label">Long Break (minutes)</label>
+      <input type="number" id="settingLongMin" class="text-input" min="1" max="90" required>
+
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="resetTimerSettingsBtn">Reset to defaults</button>
+        <button type="submit" class="primary-btn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ TOASTS / OVERLAYS ============ -->
+<div id="toastContainer" class="toast-container"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="reminder-popup" id="reminderPopup" hidden>
+  <div class="reminder-popup-inner">
+    <div class="reminder-popup-icon">⏰</div>
+    <div>
+      <p class="reminder-popup-title" id="reminderPopupTitle">Reminder</p>
+      <p class="reminder-popup-text" id="reminderPopupText"></p>
+    </div>
+    <button class="icon-btn" id="dismissReminderPopup">✕</button>
+  </div>
+</div>
+
+<button class="fab" id="mobileQuickAdd" aria-label="Add task">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>
